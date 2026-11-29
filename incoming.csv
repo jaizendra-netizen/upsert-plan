@@ -1,0 +1,7 @@
+email,name,company,plan,phone,source
+ALPHA@example.com,Alpha One,Example Org,Basic,555-0101,import-a
+beta@example.com,Beta Two,Example Org,Basic,555-0102,import-a
+gamma@example.com,Gamma Three,Example Org,Basic,555-0103,import-a
+delta@example.com,Delta Four,Example Org,Pro,,import-a
+zeta@example.com,Zeta Six,Example Net,Pro,555-0106,import-a
+eta@example.com,Eta Seven,Example Net,Basic,555-0107,import-a

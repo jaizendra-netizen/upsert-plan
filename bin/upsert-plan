@@ -1,0 +1,24 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/upsert_plan'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: upsert-plan existing.csv incoming.csv --key COLUMN[,COLUMN] [--ignore COLUMNS] [--empty keep|overwrite] [--out FILE]\n" \
+       "More: https://www.onegtmlab.dev/tool-directory/crm/freshsales"
+  exit 2
+end
+
+begin
+  o = UpsertPlan.parse_args(ARGV)
+  result = UpsertPlan.plan(File.read(o[:existing], encoding: 'bom|utf-8'), File.read(o[:incoming], encoding: 'bom|utf-8'),
+                           key: o[:key], ignore: o[:ignore], empty: o[:empty],
+                           existing_name: File.basename(o[:existing]), incoming_name: File.basename(o[:incoming]))
+  print UpsertPlan.render(result)
+  if o[:out]
+    File.write(o[:out], UpsertPlan.plan_csv(result))
+    puts "\nwrote #{result[:plan_rows].size} rows to #{o[:out]}"
+  end
+rescue ArgumentError, SystemCallError, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end

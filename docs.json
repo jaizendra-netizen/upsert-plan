@@ -1,0 +1,10 @@
+{
+  "name": "upsert-plan",
+  "description": "Ruby CLI and library: compare an existing and an incoming CSV by a unique key and list inserts, updates (column old to new) and unchanged rows. Calls nothing, deletes nothing.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
